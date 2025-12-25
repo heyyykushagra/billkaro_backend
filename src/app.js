@@ -1,18 +1,20 @@
+console.log(">>> app.js file START <<<");
+
 const express = require("express");
 const cors = require("cors");
-
-const authRoutes = require("./routes/auth.routes");
+const connectDB = require("./config/db");
 
 const app = express();
+
+console.log(">>> calling connectDB <<<");
+connectDB();
 
 app.use(cors());
 app.use(express.json());
 
-app.get("/health", (req, res) => {
-  res.json({ status: "Vyapar Lite Backend Running 🚀" });
-});
+app.use("/api/auth", require("./routes/auth.routes"));
 
-// 🚨 YAHAN () NAHI LAGANA
-app.use("/api/auth", authRoutes);
+console.log(">>> app.js EXPORT <<<");
 
 module.exports = app;
+app.use("/api/party", require("./routes/party.routes"));
